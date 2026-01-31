@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basecamp Geneva - App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #1a3a2e; color: white; margin: 0; padding: 0; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .screen { display: none; min-height: 100vh; width: 100%; padding: 20px; box-sizing: border-box; }
+        .active { display: flex !important; flex-direction: column; }
+        .basket-badge { position: absolute; top: -5px; right: -5px; background: #fbbf24; color: #1a3a2e; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .lovable-link { color: #fbbf24; font-weight: 600; }
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #fbbf24; width: 70%; }
+    </style>
+</head>
+<body>
+
+    <div id="notification" class="fixed top-6 left-1/2 -translate-x-1/2 bg-white text-[#1a3a2e] px-6 py-3 rounded-full shadow-2xl hidden z-[110] min-w-[280px] text-center">
+        <p class="text-sm font-bold" id="notificationText"></p>
+    </div>
+
+    <div id="welcomeScreen" class="screen active">
+        <div class="flex justify-between items-start mb-6">
+            <div class="flex flex-col gap-2">
+                <h1 class="text-2xl font-bold">Basecamp Geneva</h1>
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/basecamp_geneva/" target="_blank">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                            <defs>
+                                <radialGradient id="rg" r="150%" cx="30%" cy="107%">
+                                    <stop stop-color="#fdf497" offset="0" /><stop stop-color="#fdf497" offset="0.05" /><stop stop-color="#fd5949" offset="0.45" /><stop stop-color="#d6249f" offset="0.6" /><stop stop-color="#285AEB" offset="0.9" />
+                                </radialGradient>
+                            </defs>
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="url(#rg)"/>
+                        </svg>
+                    </a>
+                    <a href="https://basecampgeneva.lovable.app" target="_blank" class="text-xs lovable-link underline italic">Site web</a>
+                </div>
+            </div>
+            <div onclick="showScreen('accountScreen')" class="glass p-2 rounded-full cursor-pointer"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg></div>
+        </div>
+
+        <div class="relative w-full h-56 rounded-3xl overflow-hidden mb-6 shadow-lg border border-white/10">
+            <img src="https://images.unsplash.com/photo-1594993877167-a08f13013dc3?w=1000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center p-6 text-center">
+                <h2 class="text-xl font-bold italic tracking-wide text-white drop-shadow-md">"Hello Basecampers, comment vas-tu aujourd'hui ?"</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <button onclick="showScreen('accessVerifyScreen')" class="glass p-6 rounded-2xl flex flex-col items-center gap-3 active:scale-95 transition-transform"><span class="text-3xl">🔑</span><span class="text-[10px] font-bold uppercase tracking-widest text-center">Accès</span></button>
+            <button onclick="showScreen('galleryScreen')" class="glass p-6 rounded-2xl flex flex-col items-center gap-3 active:scale-95 transition-transform"><span class="text-3xl">🖼️</span><span class="text-[10px] font-bold uppercase tracking-widest text-center">Galerie</span></button>
+        </div>
+
+        <button onclick="showScreen('coffeeScreen')" class="w-full glass p-5 rounded-2xl flex items-center justify-between relative active:bg-white/10 mb-8">
+            <div class="flex items-center gap-4"><span class="text-2xl">☕</span><span class="font-bold uppercase text-xs tracking-widest">Click & Collect</span></div>
+            <div id="basketCount" class="basket-badge hidden">0</div>
+            <span>→</span>
+        </button>
+
+        <div class="mt-auto glass p-4 rounded-2xl border-red-500/20">
+            <p class="text-[10px] uppercase opacity-50 mb-1">Assistance Urgente</p>
+            <a href="tel:+41762814853" class="font-bold flex items-center gap-2 text-red-400 text-sm italic">+41 76 281 48 53</a>
+        </div>
+    </div>
+
+    <div id="accountScreen" class="screen overflow-y-auto">
+        <button onclick="showScreen('welcomeScreen')" class="mb-8 opacity-70 flex items-center font-medium">← Retour</button>
+        <h2 class="text-2xl font-bold mb-6">Mon Profil</h2>
+        
+        <div class="glass p-6 rounded-3xl mb-4 border-l-4 border-yellow-500">
+            <p class="text-[10px] uppercase opacity-60 mb-1 font-bold tracking-widest">Abonnement</p>
+            <p class="text-xl font-bold italic">Performance</p>
+            <p class="text-[10px] opacity-40 mt-1 italic">Prochaine facture : 15 Fév. 2026</p>
+        </div>
+
+        <div class="glass p-6 rounded-3xl mb-4">
+            <p class="text-[10px] uppercase opacity-60 mb-4 font-bold tracking-widest">Statistiques d'achat</p>
+            <div class="space-y-6">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl text-yellow-500">☕</span>
+                        <div>
+                            <p class="font-bold text-sm">Cafés achetés</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold">24</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl text-yellow-500">🍵</span>
+                        <div>
+                            <p class="font-bold text-sm">Matchas achetés</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold">12</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass p-6 rounded-3xl">
+            <p class="text-[10px] uppercase opacity-60 mb-3 font-bold tracking-widest">Programme Fidélité</p>
+            <div class="flex justify-between text-xs mb-2">
+                <span>Prochaine boisson offerte</span>
+                <span class="text-yellow-500 font-bold">7 / 10</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="basketModal" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-6 backdrop-blur-md">
+        <div class="glass w-full max-w-md p-6 rounded-[40px] flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center mb-6"><h3 class="text-xl font-bold italic">Ma Commande</h3><button onclick="closeBasket()" class="text-3xl opacity-50">&times;</button></div>
+            <div id="basketItemsList" class="flex-1 overflow-y-auto space-y-4 mb-6 pr-2"></div>
+            <div class="border-t border-white/10 pt-6">
+                <div class="mb-6">
+                    <label class="text-[10px] uppercase opacity-50 block mb-2 font-bold tracking-widest">Votre Email pour le suivi</label>
+                    <input id="orderEmail" type="email" placeholder="votre@email.com" class="w-full p-4 rounded-xl bg-white/5 border border-white/20 outline-none focus:border-yellow-500 text-sm">
+                </div>
+                <div class="flex justify-between mb-6 font-bold text-xl">
+                    <span class="opacity-50 text-xs uppercase tracking-widest">Total</span>
+                    <span id="totalPriceSpan" class="text-yellow-500">0 CHF</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-white text-[#1a3a2e] py-4 rounded-2xl font-bold active:scale-95 transition-transform uppercase tracking-widest">Confirmer & Payer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="galleryScreen" class="screen overflow-y-auto">
+        <button onclick="showScreen('welcomeScreen')" class="mb-8 opacity-70">← Retour</button>
+        <h2 class="text-2xl font-bold mb-6 italic">Galerie Basecamp</h2>
+        <div class="grid grid-cols-2 gap-4 pb-10">
+            <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?w=400" class="w-full h-40 rounded-2xl object-cover">
+            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400" class="w-full h-40 rounded-2xl object-cover">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" class="w-full h-40 rounded-2xl object-cover">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" class="w-full h-40 rounded-2xl object-cover">
+        </div>
+    </div>
+
+    <div id="accessVerifyScreen" class="screen">
+        <button onclick="showScreen('welcomeScreen')" class="mb-8 opacity-70">← Retour</button>
+        <h2 class="text-2xl font-bold mb-6">Contrôle d'accès</h2>
+        <div class="glass p-8 rounded-3xl text-center">
+            <input id="resCodeInput" type="text" placeholder="BASE-XXXX" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 mb-6 text-center text-xl uppercase font-bold tracking-widest outline-none">
+            <button onclick="verifyAccessCode()" class="w-full bg-white text-[#1a3a2e] py-4 rounded-xl font-bold shadow-lg">Générer QR Access</button>
+        </div>
+    </div>
+
+    <div id="accessQRScreen" class="screen text-center">
+        <button onclick="showScreen('welcomeScreen')" class="mb-8 opacity-70">← Accueil</button>
+        <div class="bg-white p-6 rounded-3xl inline-block mx-auto mb-8 shadow-2xl"><img id="qrImgElement" src="" alt="QR Access"></div>
+        <p class="text-xs opacity-50 italic">Scannez ce code pour déverrouiller l'entrée.</p>
+    </div>
+
+    <div id="coffeeScreen" class="screen overflow-y-auto">
+        <div class="flex justify-between items-center mb-8">
+            <button onclick="showScreen('welcomeScreen')" class="opacity-70 font-medium">← Retour</button>
+            <div onclick="showBasket()" class="relative glass p-2 rounded-full cursor-pointer"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 11-8 0v4M5 9h14l1 12H4L5 9z"></path></svg><div id="basketCountInner" class="basket-badge hidden">0</div></div>
+        </div>
+        <h2 class="text-2xl font-bold mb-6 italic text-center">Salon de Thé</h2>
+        <div class="space-y-6 pb-20" id="productListContainer"></div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Cappuccino", price: 6, cat: 'Boissons' },
+            { id: 2, name: "Café", price: 5, cat: 'Boissons' },
+            { id: 3, name: "Matcha Latte", price: 7, cat: 'Boissons' },
+            { id: 4, name: "Thé de Sélene", price: 5, cat: 'Boissons' },
+            { id: 5, name: "Cake Citron Bio", price: 6, cat: 'Cakes' },
+            { id: 6, name: "Cake Chocolat", price: 6, cat: 'Cakes' }
+        ];
+
+        let basket = [];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function verifyAccessCode() {
+            const code = document.getElementById('resCodeInput').value.trim();
+            if(code.length >= 4) {
+                document.getElementById('qrImgElement').src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BASECAMP-GENEVA-" + code;
+                showScreen('accessQRScreen');
+            } else { showNotification("Code invalide"); }
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('productListContainer');
+            container.innerHTML = '';
+            const cats = [...new Set(products.map(p => p.cat))];
+            cats.forEach(cat => {
+                let html = `<h3 class="text-[10px] uppercase tracking-[0.2em] opacity-40 mb-3 ml-2">${cat}</h3><div class="space-y-3 mb-8">`;
+                products.filter(p => p.cat === cat).forEach(p => {
+                    html += `<div class="glass p-5 rounded-3xl flex justify-between items-center active:bg-white/5 transition-colors">
+                        <div><p class="font-bold text-sm">${p.name}</p><p class="text-[10px] opacity-50 italic">${p.price} CHF</p></div>
+                        <button onclick="addToBasket(${p.id})" class="bg-yellow-500 text-[#1a3a2e] w-10 h-10 rounded-2xl font-bold shadow-lg active:scale-90 transition-transform">+</button>
+                    </div>`;
+                });
+                container.innerHTML += html + `</div>`;
+            });
+        }
+
+        function addToBasket(id) {
+            basket.push(products.find(p => p.id === id));
+            updateUI();
+            showNotification("Produit ajouté !");
+        }
+
+        function updateUI() {
+            const counts = document.querySelectorAll('#basketCount, #basketCountInner');
+            counts.forEach(el => { el.textContent = basket.length; el.classList.toggle('hidden', basket.length === 0); });
+        }
+
+        function showBasket() {
+            const list = document.getElementById('basketItemsList');
+            let total = 0; list.innerHTML = '';
+            if(basket.length === 0) list.innerHTML = '<p class="opacity-30 text-center py-10 italic text-sm">Votre panier est vide...</p>';
+            basket.forEach((item, i) => {
+                total += item.price;
+                list.innerHTML += `<div class="flex justify-between items-center bg-white/5 p-4 rounded-2xl"><span class="font-medium text-sm italic">${item.name}</span><div class="flex items-center gap-4"><b class="text-sm">${item.price} CHF</b><button onclick="removeItem(${i})" class="text-red-400 font-bold text-xl">×</button></div></div>`;
+            });
+            document.getElementById('totalPriceSpan').textContent = total + " CHF";
+            document.getElementById('basketModal').classList.remove('hidden');
+            document.getElementById('basketModal').classList.add('flex');
+        }
+
+        function removeItem(i) { basket.splice(i, 1); showBasket(); updateUI(); }
+        function closeBasket() { document.getElementById('basketModal').classList.add('hidden'); document.getElementById('basketModal').classList.remove('flex'); }
+
+        function checkout() {
+            const email = document.getElementById('orderEmail').value.trim();
+            if(basket.length === 0) return;
+            if(!email || !email.includes('@')) {
+                showNotification("Email invalide");
+                return;
+            }
+            showNotification("Commande confirmée pour " + email);
+            basket = []; updateUI(); closeBasket();
+        }
+
+        function showNotification(msg) {
+            const t = document.getElementById('notificationText'); const n = document.getElementById('notification');
+            t.textContent = msg; n.classList.remove('hidden');
+            setTimeout(() => n.classList.add('hidden'), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
